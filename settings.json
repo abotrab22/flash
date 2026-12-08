@@ -12,7 +12,7 @@
       "name": "باقي الأجهزة",
       "rate": 20,
       "active": true,
-      "gift": true
+      "gift": false
     }
   ]
 }
