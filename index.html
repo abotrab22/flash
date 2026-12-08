@@ -176,7 +176,7 @@
       try{await verifyToken();saveCfg();$('#passwordError').textContent='';await showContent()}
       catch(e){cfg=old;$('#passwordError').textContent=e.message||'تعذر التحقق.'}
       finally{btn.disabled=false}
-    }
+    } 
     $('#loginAdmin').addEventListener('click',login);
     $('#passwordScreen').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
     $('#logoutAdmin').addEventListener('click',()=>{cfg.token='';saveCfg();showLogin()});
