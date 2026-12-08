@@ -1,0 +1,18 @@
+{
+  "sections": [
+    {
+      "id": "mobile",
+      "name": "موبايل",
+      "rate": 30,
+      "active": true,
+      "gift": true
+    },
+    {
+      "id": "other",
+      "name": "باقي الأجهزة",
+      "rate": 20,
+      "active": true,
+      "gift": false
+    }
+  ]
+}
