@@ -12,11 +12,11 @@
       "name": "باقي الأجهزة",
       "rate": 20,
       "active": true,
-      "gift": false
+      "gift": true
     }
   ],
   "announcement": {
-    "active": false,
-    "text": ""
+    "active": true,
+    "text": "كواويد👇"
   }
 }
