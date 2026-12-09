@@ -16,7 +16,7 @@
     }
   ],
   "announcement": {
-    "active": true,
-    "text": "كواويد👇"
+    "active": false,
+    "text": ""
   }
 }
