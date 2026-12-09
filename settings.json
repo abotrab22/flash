@@ -14,5 +14,9 @@
       "active": true,
       "gift": false
     }
-  ]
+  ],
+  "announcement": {
+    "active": true,
+    "text": "لحد يلح👍"
+  }
 }
