@@ -13,6 +13,13 @@
       "rate": 20,
       "active": true,
       "gift": false
+    },
+    {
+      "id": "section-1796808675854",
+      "name": "شراء من الوان",
+      "rate": 35,
+      "active": false,
+      "gift": false
     }
   ]
 }
