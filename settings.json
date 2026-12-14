@@ -3,14 +3,14 @@
     {
       "id": "mobile",
       "name": "موبايل",
-      "rate": 30,
+      "rate": 28,
       "active": true,
       "gift": true
     },
     {
       "id": "other",
       "name": "باقي الأجهزة",
-      "rate": 18,
+      "rate": 20,
       "active": true,
       "gift": true
     }
