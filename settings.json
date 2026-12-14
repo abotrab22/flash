@@ -13,6 +13,13 @@
       "rate": 20,
       "active": true,
       "gift": true
+    },
+    {
+      "id": "section-1797266803283",
+      "name": "تحويل الى الاقساط",
+      "rate": 18,
+      "active": false,
+      "gift": false
     }
   ],
   "announcement": {
