@@ -3,7 +3,7 @@
     {
       "id": "mobile",
       "name": "موبايل",
-      "rate": 28,
+      "rate": 30,
       "active": true,
       "gift": true
     },
