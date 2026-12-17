@@ -5,7 +5,8 @@
   },
   "announcement": {
     "active": true,
-    "text": "انتبهو للاسعار⚠️"
+    "text": "انتبهو للاسعار⚠️😂",
+    "anim": "swing"
   },
   "reverse": {
     "rounding": 1000,
