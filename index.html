@@ -40,6 +40,7 @@
     </div>
     <div id="adminContent" class="hidden">
       <div class="admin-section"><h3>📢 الإعلان للجميع</h3><label class="toggle-wrap" style="justify-content:flex-start;margin-bottom:8px"><input type="checkbox" id="annActive"> عرض الإعلان لجميع المستخدمين</label><textarea class="ann-text" id="annText" maxlength="500" placeholder="اكتب رسالتك هنا... يمكنك استخدام الرموز والسمايلات 🎉"></textarea><div class="emoji-bar" id="emojiBar"></div><p class="helper" id="annCount"></p></div>
+      <div class="admin-section"><h3>🔀 أوضاع التحويل</h3><label class="toggle-wrap" style="justify-content:flex-start;margin-bottom:8px"><input type="checkbox" id="cashToInstallmentsActive"> إظهار «من النقد إلى الأقساط»</label><label class="toggle-wrap" style="justify-content:flex-start"><input type="checkbox" id="installmentsToCashActive"> إظهار «من الأقساط إلى النقد»</label></div>
       <div class="admin-section"><h3>🛒 التحويل من النقد إلى الأقساط: الأقسام والنسب</h3><div id="sectionEditor"></div><button class="secondary" id="addSection" type="button">+ إضافة قسم جديد</button></div>
       <div class="admin-section"><h3>🔄 التحويل من الأقساط إلى النقد: الأقسام والنسب</h3><div id="reverseEditor"></div><button class="secondary" id="addReverse" type="button">+ إضافة قسم جديد</button><div class="form-row" style="grid-template-columns:1fr 120px;margin:12px 0 0;align-items:center"><label for="revRounding">التقريب إلى أقرب (د.ع.)</label><input id="revRounding" type="number" min="1" step="1" inputmode="numeric"></div></div>
       <div class="admin-actions"><button class="primary" id="saveSettings" type="button">حفظ للجميع</button><button class="danger" id="resetSettings" type="button">استعادة الافتراضي</button><button class="secondary" id="logoutAdmin" type="button">خروج</button></div>
@@ -52,7 +53,7 @@
     const CACHE_KEY='flash-calculator-cache-v2';
     const CFG_KEY='flash-github-config-v1';
     const FILE='settings.json';
-    const DEFAULT={announcement:{active:false,text:''},reverse:{rounding:1000,sections:[{id:'mobile',name:'موبايل',rate:30,active:true,gift:false},{id:'other',name:'باقي الأجهزة',rate:20,active:true,gift:false}]},sections:[{id:'mobile',name:'موبايل',rate:30,active:true,gift:false},{id:'other',name:'باقي الأجهزة',rate:20,active:true,gift:false}]};
+    const DEFAULT={announcement:{active:false,text:''},modes:{cashToInstallments:true,installmentsToCash:true},reverse:{rounding:1000,sections:[{id:'mobile',name:'موبايل',rate:30,active:true,gift:false},{id:'other',name:'باقي الأجهزة',rate:20,active:true,gift:false}]},sections:[{id:'mobile',name:'موبايل',rate:30,active:true,gift:false},{id:'other',name:'باقي الأجهزة',rate:20,active:true,gift:false}]};
     const $=s=>document.querySelector(s);
     const clone=o=>JSON.parse(JSON.stringify(o));
     const valid=d=>d&&Array.isArray(d.sections)&&d.sections.length>0;
@@ -80,6 +81,7 @@
     let draft=null;
     let mode='inst';
     const getReverse=()=>{const r=settings.reverse;return(r&&Array.isArray(r.sections)&&r.sections.length)?r:DEFAULT.reverse};
+    const getModes=()=>{const m=settings.modes||{};return{cashToInstallments:m.cashToInstallments!==false,installmentsToCash:m.installmentsToCash!==false}};
     const currentSections=()=>mode==='cash'?getReverse().sections:settings.sections;
 
     const format=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
@@ -142,6 +144,7 @@
 
     /* ===== الحاسبة ===== */
     function renderSections(){
+      renderModeTabs();
       const box=$('#deviceOptions');
       const prev=$('input[name="deviceType"]:checked')?.value;
       const active=currentSections().filter(s=>s.active);
@@ -215,7 +218,7 @@
     async function showContent(){
       $('#passwordScreen').classList.add('hidden');$('#adminContent').classList.remove('hidden');setStatus('جارٍ تحميل أحدث إعدادات...');
       const d=await loadRemote();if(d){settings=d;renderSections()}
-      draft=clone(settings);draft.announcement=draft.announcement||{active:false,text:''};draft.reverse=clone(getReverse());draft.reverse.rounding=Number(draft.reverse.rounding)||1000;renderEditor();fillAnnouncement();fillReverse();setStatus('');
+      draft=clone(settings);draft.announcement=draft.announcement||{active:false,text:''};draft.modes=draft.modes||clone(DEFAULT.modes);draft.modes.cashToInstallments=draft.modes.cashToInstallments!==false;draft.modes.installmentsToCash=draft.modes.installmentsToCash!==false;draft.reverse=clone(getReverse());draft.reverse.rounding=Number(draft.reverse.rounding)||1000;renderEditor();fillAnnouncement();fillModes();fillReverse();setStatus('');
     }
     function openAdmin(){
       $('#adminModal').classList.add('open');
@@ -257,11 +260,26 @@
       box.querySelectorAll('input').forEach(input=>input.addEventListener('input',()=>{const i=Number(input.dataset.index),field=input.dataset.field;if(field==='active'||field==='gift')list[i][field]=input.checked;else if(field==='rate')list[i][field]=Math.max(0,Math.min(100,Number(input.value)||0));else list[i][field]=input.value}));
     }
     function fillReverse(){$('#revRounding').value=draft.reverse.rounding}
+    function fillModes(){const m=draft.modes||DEFAULT.modes;$('#cashToInstallmentsActive').checked=m.cashToInstallments!==false;$('#installmentsToCashActive').checked=m.installmentsToCash!==false}
+    function renderModeTabs(){
+      const modes=getModes();
+      const inst=$('.mode-tab[data-mode="inst"]'),cash=$('.mode-tab[data-mode="cash"]');
+      inst.classList.toggle('hidden',!modes.cashToInstallments);
+      cash.classList.toggle('hidden',!modes.installmentsToCash);
+      if(!modes.cashToInstallments&&mode==='inst')mode='cash';
+      if(!modes.installmentsToCash&&mode==='cash')mode='inst';
+      const tabs=[inst,cash].filter(tab=>!tab.classList.contains('hidden'));
+      if(tabs.length===1){$('.mode-tabs').style.gridTemplateColumns='1fr';$('.mode-tabs').style.display=tabs.length===1?'none':''}
+      else{$('.mode-tabs').style.display='grid';$('.mode-tabs').style.gridTemplateColumns='1fr 1fr'}
+      document.querySelectorAll('.mode-tab').forEach(tab=>{const active=tab.dataset.mode===mode;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active))});
+    }
 
         $('#addSection').addEventListener('click',()=>{draft.sections.push({id:'section-'+Date.now(),name:'قسم جديد',rate:20,active:true,gift:false});renderEditor()});
 
     $('#saveSettings').addEventListener('click',async()=>{
       [...draft.sections,...draft.reverse.sections].forEach(s=>{if(!s.name.trim())s.name='قسم جديد'});
+      draft.modes=draft.modes||clone(DEFAULT.modes);
+      if(!draft.modes.cashToInstallments&&!draft.modes.installmentsToCash){setStatus('يجب إبقاء وضع تحويل واحد على الأقل مفعلاً.','err');return}
       const btn=$('#saveSettings');btn.disabled=true;setStatus('جارٍ الحفظ على GitHub...');
       try{
         await publish(draft);
@@ -272,12 +290,14 @@
       finally{btn.disabled=false}
     });
 
-    $('#resetSettings').addEventListener('click',()=>{if(confirm('استعادة الإعدادات الافتراضية؟ (لن تُحفظ حتى تضغط حفظ للجميع)')){draft=clone(DEFAULT);renderEditor();fillAnnouncement();fillReverse()}});
+    $('#resetSettings').addEventListener('click',()=>{if(confirm('استعادة الإعدادات الافتراضية؟ (لن تُحفظ حتى تضغط حفظ للجميع)')){draft=clone(DEFAULT);renderEditor();fillAnnouncement();fillModes();fillReverse()}});
 
     $('#refreshPage').addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())});
 
     $('#addReverse').addEventListener('click',()=>{draft.reverse.sections.push({id:'section-'+Date.now(),name:'قسم جديد',rate:20,active:true,gift:false});renderEditor()});
     $('#revRounding').addEventListener('input',()=>{if(draft)draft.reverse.rounding=Math.max(1,Number($('#revRounding').value)||1000)});
+    $('#cashToInstallmentsActive').addEventListener('change',()=>{if(draft){draft.modes=draft.modes||clone(DEFAULT.modes);draft.modes.cashToInstallments=$('#cashToInstallmentsActive').checked}});
+    $('#installmentsToCashActive').addEventListener('change',()=>{if(draft){draft.modes=draft.modes||clone(DEFAULT.modes);draft.modes.installmentsToCash=$('#installmentsToCashActive').checked}});
     document.querySelectorAll('.mode-tab').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.mode-tab').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on))});$('#cashPrice').value='';renderSections()}));
 
     const EMOJIS=['📢','🎉','🔥','⚠️','✅','❌','⭐','🎁','💰','📞','📍','⏰','✨','❤️','👇','👍','🙏','🛒','📱','💥'];

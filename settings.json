@@ -1,4 +1,8 @@
 {
+  "modes": {
+    "cashToInstallments": true,
+    "installmentsToCash": true
+  },
   "announcement": {
     "active": true,
     "text": "انتبهو للاسعار⚠️"
