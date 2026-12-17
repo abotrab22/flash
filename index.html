@@ -25,7 +25,7 @@
         <div class="installment-row"><div class="installment-heading"><span class="section-title">مدة التقسيط</span><span class="term-badge">١٠ أقساط متساوية</span></div></div>
       </section>
       <section class="panel result"><span class="gift-line" id="giftBadge">🎁 هدية  </span><span class="result-label" id="resultLabel">سعر الأقساط الإجمالي</span><strong class="total" id="installmentPrice">—</strong><span class="total-unit" id="totalUnit">مقرب للأعلى إلى أقرب ٥٬٠٠٠ دينار عراقي</span><div class="divider"></div><div class="breakdown"><div class="breakdown-item"><span id="sumLabelA">السعر النقدي</span><strong id="cashSummary">—</strong></div><div class="breakdown-item"><span id="sumLabelB">قيمة الإضافة</span><strong id="increaseAmount">—</strong></div></div></section>
-      <section class="panel monthly"><div class="monthly-copy"><strong>القسط الشهري التقريبي</strong><span id="monthlyCaption">على ١٠ أشهر</span></div><strong class="monthly-amount" id="monthlyAmount">—</strong></section>
+      <section class="panel monthly" id="monthlyPanel"><div class="monthly-copy"><strong>القسط الشهري التقريبي</strong><span id="monthlyCaption">على ١٠ أشهر</span></div><strong class="monthly-amount" id="monthlyAmount">—</strong></section>
       <p class="note" id="pricingNote"></p><button class="reset" id="reset" type="button">مسح الحاسبة</button>
     </main>
   </div>
@@ -163,6 +163,7 @@
 
     function update(){
       const rev=mode==='cash';
+      $('#monthlyPanel').classList.toggle('hidden',rev);
       const active=currentSections().filter(s=>s.active);
       $('#pageTitle').textContent=rev?'من الأقساط إلى النقد':'من النقد إلى الأقساط';
       $('#pageSubtitle').textContent=rev?'أدخل سعر الأقساط لمعرفة السعر النقدي والفرق.':'أدخل السعر النقدي لمعرفة سعر الأقساط وقيمة القسط.';
