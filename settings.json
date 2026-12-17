@@ -5,8 +5,8 @@
   },
   "announcement": {
     "active": true,
-    "text": "❌📱",
-    "anim": "mix"
+    "text": "لا تلعبون بالتلفون زين😡",
+    "anim": "pulse"
   },
   "reverse": {
     "rounding": 1000,
