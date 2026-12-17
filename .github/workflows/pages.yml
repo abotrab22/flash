@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir dist
           cp index.html dist/index.html
+          cp settings.json dist/settings.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

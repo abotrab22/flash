@@ -1,4 +1,27 @@
 {
+  "announcement": {
+    "active": true,
+    "text": "انتبهو للاسعار⚠️"
+  },
+  "reverse": {
+    "rounding": 1000,
+    "sections": [
+      {
+        "id": "mobile",
+        "name": "موبايل",
+        "rate": 30,
+        "active": true,
+        "gift": false
+      },
+      {
+        "id": "other",
+        "name": "باقي الأجهزة",
+        "rate": 20,
+        "active": true,
+        "gift": false
+      }
+    ]
+  },
   "sections": [
     {
       "id": "mobile",
@@ -21,9 +44,5 @@
       "active": false,
       "gift": false
     }
-  ],
-  "announcement": {
-    "active": true,
-    "text": "انتبهو للاسعار⚠️"
-  }
+  ]
 }
