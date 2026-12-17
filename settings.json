@@ -11,16 +11,9 @@
     "rounding": 1000,
     "sections": [
       {
-        "id": "mobile",
-        "name": "موبايل",
-        "rate": 30,
-        "active": true,
-        "gift": false
-      },
-      {
         "id": "other",
-        "name": "باقي الأجهزة",
-        "rate": 20,
+        "name": "كل الاجهزه",
+        "rate": 15,
         "active": true,
         "gift": false
       }
@@ -40,13 +33,6 @@
       "rate": 20,
       "active": true,
       "gift": true
-    },
-    {
-      "id": "section-1797266803283",
-      "name": "تحويل الى الاقساط",
-      "rate": 18,
-      "active": false,
-      "gift": false
     }
   ]
 }
